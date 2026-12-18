@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated CrateChat user profile and Rustacean presence state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document path." },
+        "displayName": { "type": "string", "description": "Display name shown in chat and docks." },
+        "handle": { "type": "string", "description": "Rustacean handle starting with @." },
+        "status": {
+          "type": "string",
+          "enum": ["ONLINE", "IDLE", "DND", "OFFLINE"],
+          "description": "Discord-style online presence status."
+        },
+        "customActivity": { "type": "string", "description": "Custom compiler or status message." },
+        "roleTitle": { "type": "string", "description": "User role badge title." },
+        "photoUrl": { "type": "string", "description": "Optional Google profile photo URL." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "handle", "status", "customActivity", "roleTitle", "createdAt", "updatedAt"]
+    },
+    "CrateServer": {
+      "title": "CrateServer",
+      "description": "A Discord-style server (crate/guild) belonging to members.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "memberUids": { "type": "array", "description": "Bounded list of member UIDs." },
+        "name": { "type": "string", "description": "Server display name." },
+        "shortTag": { "type": "string", "description": "1 to 4 character monogram on server rail." },
+        "description": { "type": "string", "description": "Server topic or summary." },
+        "accentColorKey": {
+          "type": "string",
+          "enum": ["RUST", "AMBER", "COPPER", "OXIDE", "SLATE"],
+          "description": "Visual accent token for the server badge."
+        },
+        "officialSeed": { "type": "boolean", "description": "Whether this server was seeded on first run." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["ownerId", "memberUids", "name", "shortTag", "description", "accentColorKey", "officialSeed", "createdAt", "updatedAt"]
+    },
+    "CrateChannel": {
+      "title": "CrateChannel",
+      "description": "A text, forum, or voice channel within a CrateServer.",
+      "type": "object",
+      "properties": {
+        "serverId": { "type": "string", "description": "Parent server document ID." },
+        "ownerId": { "type": "string", "description": "Channel creator UID." },
+        "memberUids": { "type": "array", "description": "Denormalized member UIDs from parent server." },
+        "name": { "type": "string", "description": "Channel slug (e.g. borrow-checker)." },
+        "category": { "type": "string", "description": "Channel category header." },
+        "topic": { "type": "string", "description": "Channel header topic description." },
+        "kind": {
+          "type": "string",
+          "enum": ["TEXT", "FORUM", "VOICE"],
+          "description": "Channel type."
+        },
+        "unreadCount": { "type": "integer", "description": "Unread message count." },
+        "sortOrder": { "type": "integer", "description": "Ordering weight inside category." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["serverId", "ownerId", "memberUids", "name", "category", "topic", "kind", "unreadCount", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "ChannelMessage": {
+      "title": "ChannelMessage",
+      "description": "A message inside a channel supporting Rust code blocks and reactions.",
+      "type": "object",
+      "properties": {
+        "serverId": { "type": "string", "description": "Parent server ID." },
+        "channelId": { "type": "string", "description": "Parent channel ID." },
+        "ownerId": { "type": "string", "description": "Authenticated author UID." },
+        "memberUids": { "type": "array", "description": "Denormalized member UIDs." },
+        "authorName": { "type": "string", "description": "Display name of the sender or bot." },
+        "authorRole": { "type": "string", "description": "Role badge label (OWNER, CORE, BOT, MEMBER)." },
+        "authorAvatarKey": { "type": "string", "description": "Avatar key for visual rendering." },
+        "content": { "type": "string", "description": "Markdown and Rust code-capable message body." },
+        "replyToAuthor": { "type": "string", "description": "Optional quoted message author." },
+        "replyToPreview": { "type": "string", "description": "Optional quoted message preview." },
+        "pinned": { "type": "boolean", "description": "Whether message is pinned in channel." },
+        "edited": { "type": "boolean", "description": "Whether message was edited." },
+        "crabCount": { "type": "integer", "description": "Ferris crab reaction count." },
+        "fireCount": { "type": "integer", "description": "Fire reaction count." },
+        "rocketCount": { "type": "integer", "description": "Rocket reaction count." },
+        "checkCount": { "type": "integer", "description": "Cargo check reaction count." },
+        "userReactions": { "type": "array", "description": "Reaction keys toggled by user." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["serverId", "channelId", "ownerId", "memberUids", "authorName", "authorRole", "authorAvatarKey", "content", "pinned", "edited", "crabCount", "fireCount", "rocketCount", "checkCount", "userReactions", "createdAt", "updatedAt"]
+    },
+    "DirectMessageThread": {
+      "title": "DirectMessageThread",
+      "description": "User-scoped direct message conversation summary.",
+      "type": "object",
+      "properties": {
+        "peerName": { "type": "string", "description": "Conversation peer display name." },
+        "peerHandle": { "type": "string", "description": "Peer handle." },
+        "peerStatus": {
+          "type": "string",
+          "enum": ["ONLINE", "IDLE", "DND", "OFFLINE"],
+          "description": "Peer presence status."
+        },
+        "peerAvatarKey": { "type": "string", "description": "Peer avatar preset key." },
+        "lastMessage": { "type": "string", "description": "Latest message preview." },
+        "unreadCount": { "type": "integer", "description": "Unread message count." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["peerName", "peerHandle", "peerStatus", "peerAvatarKey", "lastMessage", "unreadCount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile and presence state."
+    },
+    "/users/{userId}/directMessages/{dmId}": {
+      "schema": { "$ref": "#/entities/DirectMessageThread" },
+      "description": "Direct message threads scoped to the authenticated user."
+    },
+    "/servers/{serverId}": {
+      "schema": { "$ref": "#/entities/CrateServer" },
+      "description": "CrateChat Discord-style servers accessible to members."
+    },
+    "/servers/{serverId}/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/CrateChannel" },
+      "description": "Channels belonging to a CrateServer with denormalized memberUids."
+    },
+    "/servers/{serverId}/channels/{channelId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChannelMessage" },
+      "description": "Messages belonging to a CrateChannel with denormalized memberUids."
+    }
+  }
+}

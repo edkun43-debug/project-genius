@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">genius soulations</string>
+    <string name="cd_open_drawer">Open saved chats and profiles</string>
+    <string name="cd_new_chat">Start new chat</string>
+    <string name="cd_attach_image">Attach or recognize image</string>
+    <string name="cd_voice_assistant">Voice assistant</string>
+    <string name="cd_send_message">Send prompt</string>
+    <string name="cd_stop_generation">Stop generating</string>
+    <string name="cd_model_bay">Open local model bay</string>
+    <string name="cd_settings">Open settings and themes</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_copy_code">Copy code</string>
+    <string name="cd_read_aloud">Speak response aloud</string>
+    <string name="cd_switch_user">Switch user profile</string>
+</resources>

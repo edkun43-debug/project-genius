@@ -1,0 +1,6 @@
+{
+  "name": "genius soulations",
+  "description": "100% offline single-model local AI agent powered exclusively by Gemma 4 E2B (LiteRT-LM) with liquid glass UI, dynamic accent glow, image & audio input, and TTS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
